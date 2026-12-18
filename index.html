@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103d2b">
+<title>Santa Muchies | Food Fest Special Menu</title>
+<style>
+:root{--green:#103d2b;--deep:#08291e;--gold:#e7c878;--cream:#fff7e6;--red:#9c3935;--ink:#17221b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1b563b 0,#0c3425 45%,#071f18 100%);color:var(--cream);font-family:Georgia,serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 40px}
+header{text-align:center;padding:22px 12px 26px;border:1px solid rgba(231,200,120,.45);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(0,0,0,.12));box-shadow:0 12px 35px #0004}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font:700 11px Arial,sans-serif}
+h1{font-size:clamp(36px,8vw,66px);line-height:1;margin:12px 0 8px;color:var(--gold);text-shadow:0 3px 0 #653c16,0 7px 18px #0008}
+.tagline{font:500 clamp(13px,3vw,18px) Arial,sans-serif;color:#fff3d4}
+.ribbon{display:inline-block;margin-top:18px;padding:9px 18px;border-radius:7px;background:var(--gold);color:var(--green);font:800 13px Arial,sans-serif;letter-spacing:.08em}
+.section-title{text-align:center;color:var(--gold);font:700 19px Arial,sans-serif;margin:28px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{display:flex;gap:13px;align-items:center;text-align:left;padding:10px;border:2px solid var(--red);border-radius:16px;background:var(--cream);color:var(--ink);box-shadow:0 7px 18px #0004;transition:transform .15s}
+.card:active{transform:scale(.985)}
+.card img{width:42%;aspect-ratio:1.12;object-fit:cover;border-radius:10px;flex-shrink:0}
+.card strong{font:800 15px/1.25 Arial,sans-serif;display:block}
+.card small{display:block;margin-top:7px;color:#6b6b5d;font:12px Arial,sans-serif}
+.detail{display:none;max-width:650px;margin:24px auto 0;background:var(--cream);color:var(--ink);border:3px solid var(--red);border-radius:22px;padding:14px;box-shadow:0 12px 35px #0005}
+.detail img{width:100%;max-height:420px;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.detail h2{font:800 clamp(25px,6vw,38px) Arial,sans-serif;margin:18px 4px 8px;color:var(--green)}
+.detail .ingredients-label{font:800 13px Arial,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin:16px 4px 7px}
+.detail p{font:16px/1.6 Arial,sans-serif;margin:0 4px 12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 4px 4px}
+.action{border:0;border-radius:999px;padding:12px 17px;background:var(--green);color:white;font:700 13px Arial,sans-serif}
+.action.secondary{background:#ead9ad;color:var(--green)}
+footer{text-align:center;color:#e9d9ad;font:12px Arial,sans-serif;margin-top:26px;opacity:.85}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:11px}.card img{width:38%;aspect-ratio:1.1}.card strong{font-size:16px}.wrap{padding:14px 12px 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">A little Christmas magic in every bite</div>
+  <h1>🎅 Santa Muchies</h1>
+  <div class="tagline">Festive flavours • Freshly made • Pure Veg</div>
+  <div class="ribbon">FOOD FEST SPECIAL MENU</div>
+</header>
+<main id="home">
+  <div class="section-title">✦ EXPLORE OUR MENU ✦</div>
+  <div class="grid" id="menuGrid"></div>
+</main>
+<section class="detail" id="detail" aria-live="polite">
+  <img id="detailImage" alt="">
+  <h2 id="detailName"></h2>
+  <div class="ingredients-label">Ingredients</div>
+  <p id="detailIngredients"></p>
+  <div class="actions">
+    <button class="action secondary" id="homeBtn">← All menu items</button>
+    <button class="action" id="prevBtn">Previous</button>
+    <button class="action" id="nextBtn">Next →</button>
+  </div>
+</section>
+<footer>Made with festive cheer • Santa Muchies</footer>
+</div>
+<script>
+const items = [{"name": "Magic Custard", "ingredients": "Gulab jamun, rabri / creamy custard, crushed biscuits, pistachios", "image": "assets/item-01.jpg"}, {"name": "Strawberry Banana Shake", "ingredients": "Fresh strawberries, banana, milk, honey, white chocolate shavings", "image": "assets/item-02.jpg"}, {"name": "Layered Chaat Bowl", "ingredients": "Spiced potatoes, sprouts, yogurt, chutneys, sev, pomegranate, mathri", "image": "assets/item-03.jpg"}, {"name": "Cheesy Veggie Disc", "ingredients": "Potato biscuits, melted cheese, sweet corn, capsicum, veggies, herbs", "image": "assets/item-04.jpg"}, {"name": "Strawberry Santa", "ingredients": "Fresh strawberries, whipped cream, chocolate dots, festive frosting", "image": "assets/item-05.jpg"}, {"name": "Cucumber Tree Sandwich", "ingredients": "Round bread discs, herb cream cheese spread, cucumber ribbons, toothpick skewers", "image": "assets/item-06.jpg"}, {"name": "Fruit Custard", "ingredients": "Chilled milk custard, mixed fruits, rose syrup, chia seeds, fruit cream", "image": "assets/item-07.jpg"}, {"name": "Corn Chaat", "ingredients": "Sweet corn, chopped onions, tomatoes, coriander, chaat masala, pomegranate, sev", "image": "assets/item-08.jpg"}, {"name": "White Sauce Pasta", "ingredients": "Penne pasta, creamy white sauce, cheese, sweet corn, capsicum, herbs & chili flakes", "image": "assets/item-09.jpg"}, {"name": "Fruit Dolls", "ingredients": "Strawberries, banana, grapes, blueberries, whipped cream, toothpick skewers", "image": "assets/item-10.jpg"}];
+const grid=document.getElementById('menuGrid'), home=document.getElementById('home'), detail=document.getElementById('detail');
+items.forEach((item,i)=>{
+ const b=document.createElement('button'); b.className='card'; b.type='button';
+ b.innerHTML=`<img src="${item.image}" alt="${item.name}"><span><strong>${String(i+1).padStart(2,'0')}. ${item.name}</strong><small>View ingredients →</small></span>`;
+ b.addEventListener('click',()=>showItem(i)); grid.appendChild(b);
+});
+function showItem(i){
+ const item=items[i]; home.style.display='none'; detail.style.display='block';
+ document.getElementById('detailImage').src=item.image;
+ document.getElementById('detailImage').alt=item.name;
+ document.getElementById('detailName').textContent=item.name;
+ document.getElementById('detailIngredients').textContent=item.ingredients;
+ document.getElementById('prevBtn').disabled=i===0;
+ document.getElementById('nextBtn').disabled=i===items.length-1;
+ document.getElementById('prevBtn').onclick=()=>showItem(i-1);
+ document.getElementById('nextBtn').onclick=()=>showItem(i+1);
+ history.replaceState(null,'','#item-'+(i+1));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function showHome(){detail.style.display='none';home.style.display='block';history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('homeBtn').onclick=showHome;
+const match=location.hash.match(/^#item-(\d+)$/); if(match&&+match[1]>=1&&+match[1]<=items.length)showItem(+match[1]-1);
+</script>
+</body>
+</html>
